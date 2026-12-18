@@ -45,13 +45,21 @@ export default function TaskModal({ open, task, saving, error, onSave, onClose }
   return (
     <div className="overlay" onMouseDown={onClose}>
       <form className="modal" onSubmit={submit} onMouseDown={(e) => e.stopPropagation()} noValidate aria-labelledby="task-modal-title">
-        <h2 id="task-modal-title">{task ? 'Edit task' : 'New task'}</h2>
+        <div className="modal-heading">
+          <div>
+            <h2 id="task-modal-title">{task ? 'Edit task' : 'Create a task'}</h2>
+            <p>{task ? 'Update the details and keep your work on track.' : 'Capture the next thing you want to ship.'}</p>
+          </div>
+          <button type="button" className="modal-close" onClick={onClose} disabled={saving} aria-label="Close dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" /></svg>
+          </button>
+        </div>
 
         <label className="field">
           <span>Title</span>
-          <input value={form.title} onChange={update('title')} maxLength={100} placeholder="e.g. Fix login redirect bug" autoFocus />
+          <input value={form.title} onChange={update('title')} maxLength={100} placeholder="e.g. Fix login redirect bug" autoFocus aria-invalid={Boolean(fieldError)} aria-describedby={fieldError ? 'task-title-error' : undefined} />
         </label>
-        {fieldError && <p className="field-error">{fieldError}</p>}
+        {fieldError && <p id="task-title-error" className="field-error" role="alert">{fieldError}</p>}
 
         <label className="field">
           <span>Description</span>

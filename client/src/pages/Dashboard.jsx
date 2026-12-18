@@ -35,10 +35,14 @@ export default function Dashboard({ version, onNewTask, onViewAll, ...handlers }
     <>
       <header className="page-header">
         <div>
+          <div className="eyebrow">Your workspace</div>
           <h1>Dashboard</h1>
-          <p className="muted">Where your work stands right now.</p>
+          <p className="muted">A clear view of what you’re working on.</p>
         </div>
-        <button className="btn btn-primary" onClick={onNewTask}>New task</button>
+        <button className="btn btn-primary" onClick={onNewTask}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M5 12h14" strokeLinecap="round" /></svg>
+          New task
+        </button>
       </header>
 
       <section className="stats" aria-label="Task summary">
@@ -48,9 +52,29 @@ export default function Dashboard({ version, onNewTask, onViewAll, ...handlers }
         <StatCard label="Completed" value={count('Completed')} tone="done" />
       </section>
 
+      <section className="progress-panel" aria-label="Task completion progress">
+        <div>
+          <div className="progress-copy">
+            <strong>Completion progress</strong>
+            <span>{count('Completed')} of {tasks.length} tasks completed</span>
+          </div>
+          <div
+            className="progress-track"
+            role="progressbar"
+            aria-label="Task completion"
+            aria-valuemin="0"
+            aria-valuemax={tasks.length || 1}
+            aria-valuenow={count('Completed')}
+          >
+            <div className="progress-fill" style={{ width: `${tasks.length ? (count('Completed') / tasks.length) * 100 : 0}%` }} />
+          </div>
+        </div>
+        <div className="progress-percent">{tasks.length ? Math.round((count('Completed') / tasks.length) * 100) : 0}%</div>
+      </section>
+
       <section>
         <div className="section-head">
-          <h2>Recently added</h2>
+          <div className="section-title"><h2>Recently added</h2><span className="muted">The latest tasks in your workspace</span></div>
           {tasks.length > 5 && <button className="btn btn-ghost" onClick={onViewAll}>View all {tasks.length} tasks</button>}
         </div>
         {recent.length === 0 ? (

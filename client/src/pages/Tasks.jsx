@@ -38,10 +38,14 @@ export default function Tasks({ version, onNewTask, ...handlers }) {
     <>
       <header className="page-header">
         <div>
+          <div className="eyebrow">Workspace</div>
           <h1>All tasks</h1>
-          <p className="muted">Search, filter and update every task.</p>
+          <p className="muted">Search, filter and keep every task moving.</p>
         </div>
-        <button className="btn btn-primary" onClick={onNewTask}>New task</button>
+        <button className="btn btn-primary" onClick={onNewTask}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 5v14M5 12h14" strokeLinecap="round" /></svg>
+          New task
+        </button>
       </header>
 
       <Filters filters={filters} onChange={setFilters} onClear={() => setFilters(NO_FILTERS)} />
